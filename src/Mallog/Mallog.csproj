@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- NuGet packaging metadata -->
+    <PackageId>Mallog</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Malechus</Authors>
+    <Description>Mallog — Malechus' Logger. A lightweight, custom .NET logging library with Console and File sinks.</Description>
+    <PackageTags>logging;logger;mallog</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
