@@ -11,6 +11,7 @@
     <Authors>Malechus</Authors>
     <Description>Mallog — Malechus' Logger. A lightweight, custom .NET logging library with Console and File sinks.</Description>
     <PackageTags>logging;logger;mallog</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
