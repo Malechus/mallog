@@ -36,6 +36,35 @@ public sealed class MallogBuilder
         return this;
     }
 
+    /// <summary>Adds a JSON file sink that writes entries as objects in a JSON array to <paramref name="filePath"/>.</summary>
+    /// <param name="filePath">Destination JSON log file path.</param>
+    public MallogBuilder AddJsonFileSink(string filePath)
+    {
+        _sinks.Add(new JsonFileSink(filePath));
+        return this;
+    }
+
+    /// <summary>
+    /// Adds both a plain-text file sink and a JSON file sink using <paramref name="baseFilePath"/>
+    /// as the base name. The <c>.log</c> and <c>.json</c> extensions are appended automatically.
+    /// </summary>
+    /// <param name="baseFilePath">Base path without extension, e.g. <c>logs/app</c>.</param>
+    /// <param name="logFormatter">Optional custom formatter for the plain-text sink.</param>
+    /// <example>
+    /// <code>
+    /// var logger = new MallogBuilder()
+    ///     .AddFileSinks("logs/app")
+    ///     .Build();
+    /// // Writes to logs/app.log and logs/app.json
+    /// </code>
+    /// </example>
+    public MallogBuilder AddFileSinks(string baseFilePath, Func<LogEntry, string>? logFormatter = null)
+    {
+        AddFileSink(baseFilePath + ".log", logFormatter);
+        AddJsonFileSink(baseFilePath + ".json");
+        return this;
+    }
+
     /// <summary>Adds a custom <see cref="ILogSink"/> implementation.</summary>
     public MallogBuilder AddSink(ILogSink sink)
     {
